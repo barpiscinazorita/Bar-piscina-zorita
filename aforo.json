@@ -1,0 +1,5 @@
+{
+  "_ayuda": "Plazas YA CONFIRMADAS en el comedor, por día y turno. Formato: \"AAAA-MM-DD\": { \"comer\": N, \"cenar\": N }. Si un turno llega a 30, la web muestra Aforo completo y no deja reservar. Borra los días que ya han pasado cuando quieras.",
+  "capacidad": 30,
+  "ocupado": {}
+}

@@ -1,11 +1,16 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bar La Piscina, Zorita (Cáceres). Menús de Navidad, menú del día, carta, torradas de 60 cm, paellas por encargo y reservas por WhatsApp.">
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bar La Piscina Zorita</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Concepto: la carta impresa del bar, a lo grande. Tinta sobre papel, tipografía de cartel, fotos de torradas reales y bloques de color como sus pósters. */
+/* Concepto: la carta impresa del bar, a lo grande. Tinta sobre papel, tipografía de cartel, fotos reales y bloques de color. Interacción: pestañas, buscador, creador de torradas, galería y reserva con aforo. */
 :root {
   --paper: #F6F5F0;
   --paper-2: #E9E7DC;
@@ -18,6 +23,12 @@
   --on-band: #F3F1E8;
   --band-2: #B7321D;
   --on-band-2: #FFF7F2;
+  --xmas: #5E1613;
+  --on-xmas: #FBF3E6;
+  --gold: #F2B632;
+  --on-gold: #2A1D00;
+  --ok: #2F7A3E;
+  --bad: #B3261E;
   --f-display: "Anton", Impact, "Arial Narrow", sans-serif;
   --f-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-hand: "Caveat", "Segoe Script", cursive;
@@ -26,13 +37,15 @@
   :root:not([data-theme="light"]) {
     --paper: #0F1511; --paper-2: #18211B; --ink: #F0EEE5; --muted: #A5B0A7;
     --olive: #9BC27A; --tomato: #F27A62; --pool: #5DB6E3;
-    --band: #1F3426; --on-band: #F3F1E8; --band-2: #8F2916; --on-band-2: #FFF7F2; color-scheme: dark;
+    --band: #1F3426; --on-band: #F3F1E8; --band-2: #8F2916; --on-band-2: #FFF7F2;
+    --xmas: #3F100E; --on-xmas: #FBF3E6; --ok: #6CCB82; --bad: #FF8A80; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #0F1511; --paper-2: #18211B; --ink: #F0EEE5; --muted: #A5B0A7;
   --olive: #9BC27A; --tomato: #F27A62; --pool: #5DB6E3;
-  --band: #1F3426; --on-band: #F3F1E8; --band-2: #8F2916; --on-band-2: #FFF7F2; color-scheme: dark;
+  --band: #1F3426; --on-band: #F3F1E8; --band-2: #8F2916; --on-band-2: #FFF7F2;
+  --xmas: #3F100E; --on-xmas: #FBF3E6; --ok: #6CCB82; --bad: #FF8A80; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -44,23 +57,26 @@ body {
 }
 .wrap { max-width: 1120px; margin-inline: auto; }
 .bleed { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
-.ticker.bleed ul { max-width: 1120px; margin-inline: auto; }
 h1, h2, h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: .95; margin: 0; letter-spacing: .01em; text-wrap: balance; }
 h2 { font-size: clamp(44px, 9vw, 88px); }
 h3 { font-size: 28px; }
 p { margin: 0; }
-ul { list-style: none; margin: 0; padding: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
 a { color: inherit; }
+button { font-family: inherit; }
 :focus-visible { outline: 3px solid var(--pool); outline-offset: 3px; }
 .eyebrow { font: 700 13px/1.2 var(--f-body); text-transform: uppercase; letter-spacing: .16em; }
 .hand { font-family: var(--f-hand); font-weight: 600; font-size: 26px; line-height: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Botones */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font: 700 16px/1 var(--f-body); text-transform: uppercase; letter-spacing: .08em; text-decoration: none; cursor: pointer; box-shadow: 4px 4px 0 var(--tomato); transition: transform .12s, box-shadow .12s; }
 .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--tomato); }
 .btn.alt { background: transparent; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .btn.alt:hover { box-shadow: 2px 2px 0 var(--ink); }
+.btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--muted); }
 .band .btn, .band2 .btn { background: var(--on-band); color: var(--band); border-color: var(--on-band); box-shadow: 4px 4px 0 rgba(0,0,0,.35); }
+.xmas .btn { background: var(--gold); color: var(--on-gold); border-color: var(--gold); box-shadow: 4px 4px 0 rgba(0,0,0,.4); }
 
 /* Cabecera */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; flex-wrap: wrap; border-bottom: 3px solid var(--ink); }
@@ -74,12 +90,12 @@ a { color: inherit; }
 .nav .btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
 
 /* Hero */
-.hero { position: relative; color: #fff; min-height: clamp(480px, 74vh, 760px); display: grid; align-items: end;
+.hero { position: relative; color: #fff; min-height: clamp(500px, 78vh, 780px); display: grid; align-items: end;
   padding-block: clamp(32px, 6vw, 72px);
   background:
     linear-gradient(90deg, rgba(8,12,9,.84) 0%, rgba(8,12,9,.58) 48%, rgba(8,12,9,.12) 100%),
     linear-gradient(0deg, rgba(8,12,9,.55) 0%, rgba(8,12,9,0) 45%),
-    #2a1d14 url("portada.jpg") center 40% / cover no-repeat;
+    #2a1d14 url("img/portada.jpg") center 40% / cover no-repeat;
   border-bottom: 3px solid var(--ink); }
 .hero-in { width: 100%; max-width: 1120px; margin-inline: auto; display: grid; gap: 0; justify-items: start; }
 .hero .eyebrow { color: #F7C948; }
@@ -89,15 +105,59 @@ a { color: inherit; }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
 .hero .btn { background: #fff; color: #141A16; border-color: #fff; box-shadow: 4px 4px 0 var(--tomato); }
 .hero .btn.alt { background: transparent; color: #fff; border-color: #fff; box-shadow: 4px 4px 0 rgba(255,255,255,.35); }
+.sticker { position: absolute; right: max(16px, calc((100% - 1120px) / 2)); top: clamp(16px, 4vw, 40px); width: clamp(108px, 17vw, 176px); aspect-ratio: 1; border-radius: 50%; background: var(--gold); color: var(--on-gold); border: 3px solid var(--on-gold); display: grid; place-content: center; text-align: center; text-decoration: none; transform: rotate(-8deg); box-shadow: 5px 5px 0 rgba(0,0,0,.45); transition: transform .25s; }
+.sticker:hover { transform: rotate(5deg) scale(1.06); }
+.sticker small { font: 800 11px/1.25 var(--f-body); letter-spacing: .14em; text-transform: uppercase; padding-inline: 12px; }
+.sticker b { font: 400 clamp(26px, 4.4vw, 44px)/1 var(--f-display); margin-top: 4px; }
 
 /* Cinta de precios */
 .ticker { background: var(--ink); color: var(--paper); padding-block: 14px; overflow: hidden; }
-.ticker ul { display: flex; flex-wrap: wrap; gap: 8px 36px; justify-content: center; font: 400 clamp(20px, 3.4vw, 30px)/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; }
+.ticker .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+.ticker:hover .track { animation-play-state: paused; }
+.ticker ul { display: flex; flex: none; gap: 44px; padding-right: 44px; font: 400 clamp(20px, 3.4vw, 30px)/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; }
 .ticker li { white-space: nowrap; }
-.ticker em { font-style: normal; color: var(--sun, #F2B632); }
+.ticker em { font-style: normal; color: var(--gold); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker .track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .ticker ul { flex-wrap: wrap; justify-content: center; padding-right: 0; }
+  .ticker ul[aria-hidden] { display: none; }
+}
 
 section { scroll-margin-top: 16px; }
 .pad { padding-block: clamp(56px, 9vw, 104px); }
+
+/* Pestañas */
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.tab { min-height: 46px; padding: 0 18px; border: 2px solid currentColor; background: transparent; color: inherit; font: 700 14px/1 var(--f-body); text-transform: uppercase; letter-spacing: .1em; cursor: pointer; transition: background .15s, color .15s; }
+.tab:hover { background: rgba(127,127,127,.18); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.xmas .tab[aria-selected="true"] { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
+.tab small { font-weight: 600; letter-spacing: .04em; opacity: .85; margin-left: 6px; }
+
+/* Navidad */
+.xmas { background: var(--xmas); color: var(--on-xmas);
+  background-image: radial-gradient(circle at 1px 1px, rgba(242,182,50,.22) 1.5px, transparent 2px); background-size: 34px 34px; }
+.x-head { display: grid; gap: 14px; margin-bottom: 32px; max-width: 58ch; }
+.x-head .eyebrow { color: var(--gold); }
+.x-head p.sub { opacity: .9; }
+.mpanels { margin-top: 28px; }
+.mpanel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
+.mcard { background: var(--paper); color: var(--ink); border: 3px solid var(--gold); padding: clamp(22px, 4vw, 40px); box-shadow: 8px 8px 0 rgba(0,0,0,.4); min-width: 0; }
+.mcard .eyebrow { color: var(--tomato); }
+.mitems { margin-block: 18px 6px; }
+.mitems li { padding-block: 14px; border-bottom: 2px dotted var(--muted); font: 400 clamp(22px, 3.2vw, 30px)/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
+.mitems li.choice { display: grid; gap: 4px; justify-items: start; }
+.mitems li.choice i { font: 600 28px/1 var(--f-hand); color: var(--tomato); text-transform: none; padding-left: 12px; }
+.drinks { padding-block: 14px; color: var(--muted); font-size: 15px; font-weight: 600; }
+.mfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-top: 10px; }
+.mprice { font: 400 clamp(52px, 9vw, 80px)/.9 var(--f-display); color: var(--tomato); font-variant-numeric: tabular-nums; }
+.mcard .btn { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: 4px 4px 0 var(--tomato); }
+.poster { position: relative; display: block; padding: 0; border: 3px solid var(--gold); background: #000; cursor: zoom-in; width: 100%; box-shadow: 8px 8px 0 rgba(0,0,0,.4); overflow: hidden; }
+.poster img { display: block; width: 100%; height: auto; transition: transform .3s; }
+.poster:hover img { transform: scale(1.03); }
+.poster span { position: absolute; left: 0; bottom: 0; background: var(--gold); color: var(--on-gold); padding: 9px 14px; font: 800 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; }
+.x-note { margin-top: 28px; font-size: 14px; opacity: .85; max-width: 62ch; }
 
 /* Menú del día */
 .band { background: var(--band); color: var(--on-band); }
@@ -117,16 +177,23 @@ section { scroll-margin-top: 16px; }
 .fine { font-size: 14px; opacity: .8; }
 
 /* Carta */
-.carta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 6vw, 72px); margin-top: 44px; align-items: start; }
-.cat + .cat { margin-top: 40px; }
-.cat h3 { font-size: 34px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.carta-tools { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 32px; }
+.search { position: relative; flex: 1 1 240px; max-width: 340px; }
+.search input { width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: 500 16px/1.3 var(--f-body); }
+.carta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 6vw, 72px); margin-top: 36px; align-items: start; }
+.carta.one { grid-template-columns: minmax(0, 720px); }
+.cat { min-width: 0; }
+.cat h3 { font-size: 34px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .cat h3 span { font: 600 15px/1 var(--f-body); letter-spacing: .06em; color: var(--muted); }
+.cols { display: grid; gap: 40px; align-content: start; min-width: 0; }
 .rows li { display: flex; align-items: baseline; gap: 10px; padding-block: 9px; }
 .rows .n { flex: 0 1 auto; min-width: 0; font-weight: 600; text-transform: uppercase; font-size: 15px; letter-spacing: .03em; }
 .rows .n small { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--muted); line-height: 1.35; }
 .rows .d { flex: 1 1 20px; border-bottom: 2px dotted var(--muted); transform: translateY(-4px); min-width: 12px; }
 .rows .p { font: 400 22px/1 var(--f-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rows li:hover .n { color: var(--tomato); }
 .extra { margin-top: 10px; padding: 12px 16px; border: 2px solid var(--ink); font-size: 15px; font-weight: 600; }
+.empty { margin-top: 28px; padding: 18px; border: 2px dashed var(--muted); color: var(--muted); }
 
 /* Torradas */
 .paper2 { background: var(--paper-2); }
@@ -135,36 +202,46 @@ section { scroll-margin-top: 16px; }
 .tor-price { font: 400 clamp(54px, 10vw, 100px)/.9 var(--f-display); color: var(--tomato); }
 .tor-price small { display: block; font: 700 13px/1.2 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin-top: 10px; }
 
-.half { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 56px); align-items: center; padding: clamp(18px, 3vw, 32px); margin-bottom: 56px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--tomato); }
-.half-art { position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 5 / 2; min-width: 0; border: 2px solid var(--ink); overflow: hidden; }
-.half-a, .half-b { background-size: 200% 100%; background-repeat: no-repeat; }
-.half-a { background-image: url("l1.jpg"); background-position: 0% 50%; }
-.half-b { background-image: url("l5.jpg"); background-position: 100% 50%; }
-.half-cut { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: 4px dashed var(--paper); transform: translateX(-2px); filter: drop-shadow(0 0 2px rgba(0,0,0,.5)); }
-.half-text { display: grid; gap: 12px; align-content: center; min-width: 0; }
-.half-text .hand { color: var(--tomato); font-size: 34px; }
-.half-text h3 { font-size: clamp(40px, 6vw, 64px); }
-.half-text p { max-width: 36ch; }
-.half-text .fine2 { font-size: 14px; color: var(--muted); }
+.builder { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; padding: clamp(18px, 3vw, 32px); margin-bottom: 56px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--tomato); }
+.b-art { position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 5 / 2; min-width: 0; border: 2px solid var(--ink); overflow: hidden; background: var(--paper-2); }
+.b-art div { background-size: 200% 100%; background-repeat: no-repeat; transition: opacity .25s; }
+.b-art .ha { background-position: 0% 50%; }
+.b-art .hb { background-position: 100% 50%; }
+.b-art .cut { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 4px dashed var(--paper); transform: translateX(-2px); filter: drop-shadow(0 0 2px rgba(0,0,0,.5)); }
+.b-text { display: grid; gap: 14px; min-width: 0; }
+.b-text .hand { color: var(--tomato); font-size: 34px; }
+.b-text h3 { font-size: clamp(40px, 6vw, 60px); }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; font: 700 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; min-height: 0; }
+.chip span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 2px solid var(--ink); font-weight: 600; font-size: 14px; pointer-events: none; transition: background .12s; }
+.chip input:checked + span { background: var(--ink); color: var(--paper); }
+.chip input:focus-visible + span { outline: 3px solid var(--pool); outline-offset: 2px; }
+.b-res { font-weight: 700; font-size: 18px; }
+.b-res small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); margin-top: 4px; }
 
-.boards { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.boards { display: grid; gap: 28px; }
 .board { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 40px); align-items: center; padding-top: 28px; border-top: 3px solid var(--ink); }
 .board:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
 .board:nth-child(even) img { order: 2; }
-.board img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); }
+.board img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); transition: transform .3s; }
+.board:hover img { transform: rotate(-.6deg) scale(1.01); }
 .board .no { font: 700 12px/1 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--tomato); display: block; margin-bottom: 10px; }
 .board h3 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 10px; }
 .board p { color: var(--muted); max-width: 32ch; }
 
 /* El sitio */
 .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
-.gal figure { margin: 0; min-width: 0; position: relative; }
-.gal img { width: 100%; height: 100%; min-height: 240px; max-height: 520px; object-fit: cover; display: block; border: 2px solid var(--ink); }
+.gal button { position: relative; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; min-width: 0; display: block; }
+.gal img { width: 100%; height: 100%; min-height: 240px; max-height: 520px; object-fit: cover; display: block; border: 2px solid var(--ink); transition: transform .3s; }
+.gal button:hover img { transform: scale(1.015); }
 .gal .g-big { grid-column: 1 / -1; }
 .gal .g-big img { max-height: 560px; }
-.gal figcaption { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--paper); padding: 8px 14px; font: 700 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; }
+.gal span { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--paper); padding: 8px 14px; font: 700 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; }
 
-/* Encargos y eventos */
+/* Eventos */
 .band2 { background: var(--band-2); color: var(--on-band-2); }
 .band2 h2 { margin-bottom: 40px; }
 .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 3px solid var(--on-band-2); }
@@ -172,6 +249,7 @@ section { scroll-margin-top: 16px; }
 .ev + .ev { padding-left: 26px; border-left: 3px solid rgba(255,247,242,.35); }
 .ev h3 { font-size: 36px; }
 .ev p { max-width: 34ch; opacity: .94; }
+.ev a.more { font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; width: fit-content; border-bottom: 3px solid var(--on-band-2); text-decoration: none; }
 .ev .tag { display: inline-block; width: fit-content; background: var(--on-band-2); color: var(--band-2); font: 700 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; padding: 7px 10px; }
 .call { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .call a.num { font: 400 clamp(34px, 7vw, 56px)/1 var(--f-display); letter-spacing: .02em; text-decoration: none; border-bottom: 4px solid var(--on-band-2); font-variant-numeric: tabular-nums; }
@@ -179,41 +257,59 @@ section { scroll-margin-top: 16px; }
 /* Reservas */
 .book { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 72px); align-items: start; }
 .book .side p { margin-top: 18px; max-width: 34ch; color: var(--muted); }
-.book .side .num { display: inline-block; margin-top: 22px; font: 400 clamp(32px, 6vw, 46px)/1 var(--f-display); text-decoration: none; border-bottom: 4px solid var(--tomato); font-variant-numeric: tabular-nums; }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border: 3px solid var(--ink); padding: clamp(18px, 4vw, 32px); min-width: 0; box-shadow: 8px 8px 0 var(--ink); background: var(--paper); }
-.field { display: grid; gap: 6px; min-width: 0; }
-.field.full { grid-column: 1 / -1; }
-.field label { font: 700 13px/1 var(--f-body); text-transform: uppercase; letter-spacing: .12em; }
-input, select, textarea { width: 100%; min-height: 50px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: 500 16px/1.3 var(--f-body); }
-textarea { min-height: 84px; resize: vertical; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--pool); box-shadow: 0 0 0 3px var(--pool); }
-.err { color: var(--tomato); font-size: 13px; font-weight: 700; }
-form .btn { grid-column: 1 / -1; width: 100%; }
-form .note { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
-.ticket { grid-column: 1 / -1; display: grid; gap: 14px; }
-.ticket[hidden] { display: none; }
-.ticket pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 500 15px/1.6 var(--f-body); padding: 16px; border: 2px dashed var(--ink); background: var(--paper-2); }
-.ticket .row { display: flex; gap: 12px; flex-wrap: wrap; }
-.ticket .row .btn { width: auto; flex: 1 1 160px; }
-.badge { width: fit-content; padding: 7px 10px; font: 700 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--paper); }
-.badge.ok { background: var(--olive); color: #fff; }
-:root[data-theme="dark"] .badge.ok { color: #0F1511; }
-
-.turnos { display: grid; gap: 0; margin: 22px 0; border-top: 2px solid var(--ink); }
+.turnos { display: grid; margin: 22px 0; border-top: 2px solid var(--ink); }
 .turnos div { display: flex; justify-content: space-between; gap: 12px; padding-block: 10px; border-bottom: 2px solid var(--ink); }
 .turnos dt { font: 400 22px/1 var(--f-display); text-transform: uppercase; }
 .turnos dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
-.admin { margin-top: 40px; border: 3px solid var(--ink); padding: 24px; }
-.admin[hidden] { display: none; }
-.res-list { display: grid; gap: 8px; margin-top: 14px; }
-.res { display: grid; gap: 2px; padding: 10px 12px; border: 2px solid var(--ink); font-size: 15px; }
-.res b { font-variant-numeric: tabular-nums; }
-.res span { color: var(--muted); overflow-wrap: anywhere; }
+.aforo { display: grid; gap: 14px; margin-top: 22px; }
+.aforo h4 { margin: 0; font: 700 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.slot { display: grid; gap: 6px; }
+.slot .t { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 15px; }
+.slot .t em { font-style: normal; font-variant-numeric: tabular-nums; }
+.bar { height: 14px; border: 2px solid var(--ink); background: var(--paper-2); }
+.bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .35s; }
+.slot.low .bar i { background: var(--gold); }
+.slot.full .bar i { background: var(--bad); }
+.slot.full .t em { color: var(--bad); }
+.slot.sel .t { text-decoration: underline; text-underline-offset: 4px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border: 3px solid var(--ink); padding: clamp(18px, 4vw, 32px); min-width: 0; box-shadow: 8px 8px 0 var(--ink); background: var(--paper); }
+.field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.field.full { grid-column: 1 / -1; }
+.field > label, .field > legend { font: 700 13px/1 var(--f-body); text-transform: uppercase; letter-spacing: .12em; }
+input, select, textarea { width: 100%; min-height: 50px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: 500 16px/1.3 var(--f-body); }
+textarea { min-height: 84px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--pool); box-shadow: 0 0 0 3px var(--pool); }
+.stepper { display: grid; grid-template-columns: 50px 1fr 50px; }
+.stepper button { min-height: 50px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font: 700 24px/1 var(--f-body); cursor: pointer; }
+.stepper button:first-child { border-right: 0; }
+.stepper button:last-child { border-left: 0; }
+.stepper input { text-align: center; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; }
+.seg .chip span { width: 100%; justify-content: center; min-height: 50px; }
+.seg .chip:first-child span { border-right-width: 1px; }
+.seg .chip:last-child span { border-left-width: 1px; }
+.err { color: var(--bad); font-size: 13px; font-weight: 700; }
+.alert { grid-column: 1 / -1; padding: 14px 16px; border: 3px solid var(--bad); background: var(--paper); color: var(--ink); font-weight: 700; }
+.alert strong { display: block; font: 400 26px/1 var(--f-display); text-transform: uppercase; color: var(--bad); margin-bottom: 6px; }
+.alert.warn { border-color: var(--gold); }
+.alert.warn strong { color: var(--tomato); }
+.hold { grid-column: 1 / -1; margin: 0; padding: 12px 14px; border: 2px dashed var(--gold); background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.4; }
+.hold strong { text-transform: uppercase; letter-spacing: .04em; color: var(--tomato); }
+.pick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 14px; border: 2px dashed var(--tomato); font-weight: 600; font-size: 15px; }
+.pick button { margin-left: auto; border: 0; background: none; color: var(--tomato); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 14px; }
+form .btn { grid-column: 1 / -1; width: 100%; }
+form .note { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.ticket { grid-column: 1 / -1; display: grid; gap: 14px; }
+.ticket pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 500 15px/1.6 var(--f-body); padding: 16px; border: 2px dashed var(--ink); background: var(--paper-2); }
+.ticket .row { display: flex; gap: 12px; flex-wrap: wrap; }
+.ticket .row .btn { width: auto; flex: 1 1 160px; }
+.badge { width: fit-content; padding: 7px 10px; font: 700 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; background: var(--olive); color: var(--paper); }
 
 /* Dónde */
 .where { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(24px, 5vw, 64px); align-items: start; }
 .where .big { font: 400 clamp(30px, 5vw, 44px)/1.05 var(--f-display); text-transform: uppercase; margin-block: 14px 24px; }
-.where dl { margin: 0; display: grid; gap: 0; }
+.where dl { margin: 0; }
 .where dt { font: 700 12px/1 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: 16px; }
 .where dd { margin: 6px 0 0; padding-bottom: 16px; border-bottom: 2px solid var(--ink); font-size: 19px; font-weight: 600; }
 .where .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
@@ -221,14 +317,26 @@ form .note { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
 footer { border-top: 3px solid var(--ink); padding-block: 28px 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; font-size: 14px; color: var(--muted); }
 footer .brand b { color: var(--ink); font-size: 22px; }
 
+/* Botón flotante */
+.fab { position: fixed; z-index: 20; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); min-height: 52px; padding: 0 22px; display: inline-flex; align-items: center; background: var(--gold); color: var(--on-gold); border: 3px solid var(--on-gold); font: 800 14px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; box-shadow: 4px 4px 0 rgba(0,0,0,.5); transition: transform .2s, opacity .2s; }
+.fab:hover { transform: translate(2px, 2px); }
+.fab.off { opacity: 0; pointer-events: none; transform: translateY(20px); }
+
+/* Galería ampliada */
+dialog { padding: 0; border: 3px solid var(--gold); background: #000; color: #fff; max-width: min(94vw, 900px); max-height: 94vh; overflow: hidden; }
+dialog::backdrop { background: rgba(5,8,6,.86); }
+dialog img { display: block; max-width: 100%; max-height: 82vh; margin: 0 auto; object-fit: contain; }
+dialog p { padding: 10px 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+dialog .x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 2px solid #fff; background: rgba(0,0,0,.7); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+
 @media (max-width: 820px) {
-  .hero { background-position: 68% 40%; }
-  .half, .board, .board:nth-child(even) { grid-template-columns: 1fr; }
-  .board:nth-child(even) img { order: 0; }
-  .half { box-shadow: 5px 5px 0 var(--tomato); }
-  .gal { grid-template-columns: 1fr; }
+  .mpanel, .builder, .book { grid-template-columns: 1fr; }
   .carta { grid-template-columns: 1fr; }
-  .book { grid-template-columns: 1fr; }
+  .board, .board:nth-child(even) { grid-template-columns: 1fr; }
+  .board:nth-child(even) img { order: 0; }
+  .builder { box-shadow: 5px 5px 0 var(--tomato); }
+  .gal { grid-template-columns: 1fr; }
+  .hero { background-position: 68% 40%; }
   .nav a:not(.btn) { display: none; }
   .course + .course, .ev + .ev { padding-left: 0; border-left: 0; border-top: 2px solid rgba(243,241,232,.25); margin-top: 8px; }
   .course { padding-right: 0; }
@@ -242,21 +350,24 @@ footer .brand b { color: var(--ink); font-size: 22px; }
   form { grid-template-columns: 1fr; box-shadow: 5px 5px 0 var(--ink); }
   .seal { width: 140px; height: 140px; }
   .seal b { font-size: 44px; }
+  .tab { padding: 0 12px; font-size: 13px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .sticker, .fab, .bar i, .poster img, .board img, .gal img { transition: none; } }
 </style>
 
+</head>
+<body>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#inicio" aria-label="Bar La Piscina Zorita, inicio">
-      <span class="logo"> <img src="logo.png" alt="Logotipo del Bar La Piscina de Zorita" width="238" height="238"></span>
+      <span class="logo"><img src="img/logo.png" alt="Logotipo del Bar La Piscina de Zorita" width="238" height="238"></span>
       <b>Bar La Piscina</b>
     </a>
     <nav class="nav" aria-label="Principal">
+      <a href="#navidad">Navidad</a>
       <a href="#menu">Menú del día</a>
       <a href="#carta">Carta</a>
       <a href="#torradas">Torradas</a>
-      <a href="#eventos">Eventos</a>
       <a href="#donde">Dónde</a>
       <a class="btn" href="#reservar">Reservar</a>
     </nav>
@@ -265,26 +376,106 @@ footer .brand b { color: var(--ink); font-size: 22px; }
 
 <main>
   <section class="hero bleed" id="inicio" aria-label="Presentación">
+    <a class="sticker" href="#navidad" aria-label="Ver los menús de Navidad, desde 35 euros"><small>Menús de Navidad</small><b>desde 35€</b></a>
     <div class="hero-in">
       <p class="eyebrow">Zorita, Cáceres · Abierto desde las 9:00</p>
       <h1>Bar La<span>Piscina</span></h1>
       <p class="lead">Menú del día, torradas de 60 centímetros, hamburguesas y raciones. En la terraza de la piscina, de la mañana al cierre.</p>
       <div class="cta">
-        <a class="btn" href="#carta">Ver la carta</a>
-        <a class="btn alt" href="#reservar">Reservar mesa</a>
+        <a class="btn" href="#reservar">Reservar mesa</a>
+        <a class="btn alt" href="#carta">Ver la carta</a>
       </div>
     </div>
   </section>
 
   <div class="ticker bleed" aria-label="Precios destacados">
-    <ul>
-      <li>Menú del día <em>14,50 €</em></li>
-      <li>Torradas 60 cm <em>20 €</em></li>
-      <li>Hamburguesa <em>6 €</em></li>
-      <li>Bocadillo <em>6 €</em></li>
-      <li>Pizza <em>3 €</em></li>
-    </ul>
+    <div class="track">
+      <ul>
+        <li>Menús de Navidad <em>35 € · 40 €</em></li><li>Menú del día <em>14,50 €</em></li><li>Torradas 60 cm <em>20 €</em></li><li>Hamburguesa <em>6 €</em></li><li>Bocadillo <em>6 €</em></li><li>Pizza <em>3 €</em></li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Menús de Navidad <em>35 € · 40 €</em></li><li>Menú del día <em>14,50 €</em></li><li>Torradas 60 cm <em>20 €</em></li><li>Hamburguesa <em>6 €</em></li><li>Bocadillo <em>6 €</em></li><li>Pizza <em>3 €</em></li>
+      </ul>
+    </div>
   </div>
+
+  <section class="xmas bleed pad" id="navidad" aria-labelledby="nav-h">
+    <div class="wrap">
+      <div class="x-head">
+        <p class="eyebrow">Celebra con nosotros</p>
+        <h2 id="nav-h">Menús de Navidad</h2>
+        <p class="sub">Cuatro menús cerrados para comidas y cenas de Navidad. Elige el que más os guste y reserva con él.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menús de Navidad" id="xtabs">
+        <button class="tab" role="tab" id="tx11" aria-controls="x11" aria-selected="true" data-menu="1.1">Menú 1.1 <small>40 €</small></button>
+        <button class="tab" role="tab" id="tx12" aria-controls="x12" aria-selected="false" tabindex="-1" data-menu="1.2">Menú 1.2 <small>35 €</small></button>
+        <button class="tab" role="tab" id="tx13" aria-controls="x13" aria-selected="false" tabindex="-1" data-menu="1.3">Menú 1.3 <small>40 €</small></button>
+        <button class="tab" role="tab" id="tx14" aria-controls="x14" aria-selected="false" tabindex="-1" data-menu="1.4">Menú 1.4 <small>40 €</small></button>
+      </div>
+      <div class="mpanels">
+        <div class="mpanel" id="x11" role="tabpanel" aria-labelledby="tx11">
+          <div class="mcard">
+            <p class="eyebrow">Menú de Navidad 1.1</p>
+            <ul class="mitems">
+              <li>Ensalada con rulo de cabra</li>
+              <li>Gambones a la plancha</li>
+              <li>Sorbete de limón</li>
+              <li class="choice"><span>Lagarto a la plancha</span><i>o</i><span>Merluza en salsa verde</span></li>
+              <li>Helado</li>
+            </ul>
+            <p class="drinks">Agua, vino tinto, vino blanco y casera</p>
+            <div class="mfoot"><span class="mprice">40 €</span><button class="btn" type="button" data-reserva-menu="1.1">Reservar con este menú</button></div>
+          </div>
+          <button class="poster" type="button" data-lb="img/n11.jpg" data-cap="Menú de Navidad 1.1"><img src="img/n11.jpg" alt="Cartel del menú de Navidad 1.1" width="720" height="1290"><span>Ampliar cartel</span></button>
+        </div>
+        <div class="mpanel" id="x12" role="tabpanel" aria-labelledby="tx12" hidden>
+          <div class="mcard">
+            <p class="eyebrow">Menú de Navidad 1.2</p>
+            <ul class="mitems">
+              <li>Entremeses ibéricos</li>
+              <li>Merluza en salsa verde con gambas y almejas</li>
+              <li>Lagarto a la plancha</li>
+              <li>Helado</li>
+            </ul>
+            <p class="drinks">Agua, vino tinto, vino blanco y casera</p>
+            <div class="mfoot"><span class="mprice">35 €</span><button class="btn" type="button" data-reserva-menu="1.2">Reservar con este menú</button></div>
+          </div>
+          <button class="poster" type="button" data-lb="img/n12.jpg" data-cap="Menú de Navidad 1.2"><img src="img/n12.jpg" alt="Cartel del menú de Navidad 1.2" width="720" height="1290" loading="lazy"><span>Ampliar cartel</span></button>
+        </div>
+        <div class="mpanel" id="x13" role="tabpanel" aria-labelledby="tx13" hidden>
+          <div class="mcard">
+            <p class="eyebrow">Menú de Navidad 1.3</p>
+            <ul class="mitems">
+              <li>Piña con jamón</li>
+              <li>Gambones a la plancha</li>
+              <li>Sorbete de limón</li>
+              <li class="choice"><span>Solomillo en salsa a la pimienta o roquefort</span><i>o</i><span>Trucha rellena de jamón ibérico</span></li>
+              <li>Helado</li>
+            </ul>
+            <p class="drinks">Agua, vino tinto y vino blanco</p>
+            <div class="mfoot"><span class="mprice">40 €</span><button class="btn" type="button" data-reserva-menu="1.3">Reservar con este menú</button></div>
+          </div>
+          <button class="poster" type="button" data-lb="img/n13.jpg" data-cap="Menú de Navidad 1.3"><img src="img/n13.jpg" alt="Cartel del menú de Navidad 1.3" width="720" height="1290" loading="lazy"><span>Ampliar cartel</span></button>
+        </div>
+        <div class="mpanel" id="x14" role="tabpanel" aria-labelledby="tx14" hidden>
+          <div class="mcard">
+            <p class="eyebrow">Menú de Navidad 1.4</p>
+            <ul class="mitems">
+              <li>Jamón ibérico y queso curado</li>
+              <li>Volovanes de cangrejo y gambas</li>
+              <li>Sorbete de limón</li>
+              <li class="choice"><span>Pluma ibérica</span><i>o</i><span>Bacalao al horno</span></li>
+              <li>Helado</li>
+            </ul>
+            <p class="drinks">Agua, vino tinto, vino blanco y casera</p>
+            <div class="mfoot"><span class="mprice">40 €</span><button class="btn" type="button" data-reserva-menu="1.4">Reservar con este menú</button></div>
+          </div>
+          <button class="poster" type="button" data-lb="img/n14.jpg" data-cap="Menú de Navidad 1.4"><img src="img/n14.jpg" alt="Cartel del menú de Navidad 1.4" width="720" height="1290" loading="lazy"><span>Ampliar cartel</span></button>
+        </div>
+      </div>
+      <p class="x-note">Los grupos de empresa pueden reservar desde el 1 de diciembre. Si vais a ser muchos, llamad al 659 89 27 41.</p>
+    </div>
+  </section>
 
   <section class="band bleed pad" id="menu" aria-labelledby="menu-h">
     <div class="wrap">
@@ -343,9 +534,20 @@ footer .brand b { color: var(--ink); font-size: 22px; }
     <div class="wrap">
       <p class="eyebrow">Buen provecho</p>
       <h2 id="carta-h" style="margin-top:14px">La carta</h2>
-      <div class="carta">
-        <div>
-          <div class="cat">
+      <div class="carta-tools">
+        <div class="tabs" role="group" aria-label="Filtrar la carta" id="ctabs">
+          <button class="tab" type="button" aria-pressed="true" data-f="todo">Todo</button>
+          <button class="tab" type="button" aria-pressed="false" data-f="raciones">Raciones</button>
+          <button class="tab" type="button" aria-pressed="false" data-f="bocadillos">Bocadillos</button>
+          <button class="tab" type="button" aria-pressed="false" data-f="hamburguesas">Hamburguesas</button>
+          <button class="tab" type="button" aria-pressed="false" data-f="pizzas">Pizzas</button>
+          <button class="tab" type="button" aria-pressed="false" data-f="sandwich">Sándwich</button>
+        </div>
+        <div class="search"><label class="sr" for="buscar">Buscar en la carta</label><input id="buscar" type="search" placeholder="Buscar: croquetas, pollo, queso…" autocomplete="off"></div>
+      </div>
+      <div class="carta" id="cartagrid">
+        <div class="cols">
+          <div class="cat" data-cat="raciones">
             <h3>Raciones</h3>
             <ul class="rows">
               <li><span class="n">Fritura andaluza</span><i class="d"></i><span class="p">15 €</span></li>
@@ -363,7 +565,7 @@ footer .brand b { color: var(--ink); font-size: 22px; }
               <li><span class="n">Torreznos fritos de Soria</span><i class="d"></i><span class="p">15 €</span></li>
             </ul>
           </div>
-          <div class="cat">
+          <div class="cat" data-cat="sandwich">
             <h3>Sándwich</h3>
             <ul class="rows">
               <li><span class="n">Mixto<small>Jamón york y queso</small></span><i class="d"></i><span class="p">4 €</span></li>
@@ -371,8 +573,8 @@ footer .brand b { color: var(--ink); font-size: 22px; }
             </ul>
           </div>
         </div>
-        <div>
-          <div class="cat">
+        <div class="cols">
+          <div class="cat" data-cat="bocadillos">
             <h3>Bocadillos <span>Todos a 6 €, calamares 7 €</span></h3>
             <ul class="rows">
               <li><span class="n">Jamón york</span><i class="d"></i><span class="p">6 €</span></li>
@@ -386,7 +588,7 @@ footer .brand b { color: var(--ink); font-size: 22px; }
             </ul>
             <p class="extra">Suplemento de bocadillo: queso, pimiento, beicon o huevo, 0,50 € cada uno.</p>
           </div>
-          <div class="cat">
+          <div class="cat" data-cat="hamburguesas">
             <h3>Hamburguesas</h3>
             <ul class="rows">
               <li><span class="n">Normal<small>Carne, lechuga, tomate y queso</small></span><i class="d"></i><span class="p">6 €</span></li>
@@ -394,7 +596,7 @@ footer .brand b { color: var(--ink); font-size: 22px; }
               <li><span class="n">Pollocrispy<small>Pollo, tomate, lechuga y queso</small></span><i class="d"></i><span class="p">6 €</span></li>
             </ul>
           </div>
-          <div class="cat">
+          <div class="cat" data-cat="pizzas">
             <h3>Pizzas <span>Todas a 3 €</span></h3>
             <ul class="rows">
               <li><span class="n">York y queso</span><i class="d"></i><span class="p">3 €</span></li>
@@ -405,6 +607,7 @@ footer .brand b { color: var(--ink); font-size: 22px; }
           </div>
         </div>
       </div>
+      <p class="empty" id="vacio" hidden>No hay nada con ese nombre. Prueba con otra palabra o pregunta en el bar.</p>
     </div>
   </section>
 
@@ -419,38 +622,47 @@ footer .brand b { color: var(--ink); font-size: 22px; }
         <div class="tor-price">20 €<small>Cada torrada de 60 cm</small></div>
       </div>
 
-      <div class="half" aria-labelledby="half-h">
-        <div class="half-art" role="img" aria-label="Ejemplo de torrada mitad jamón ibérico y mitad atún con espárragos">
-          <div class="half-a"></div><div class="half-b"></div>
-          <span class="half-cut" aria-hidden="true"></span>
+      <div class="builder" id="builder" aria-labelledby="half-h">
+        <div class="b-art" role="img" id="bart" aria-label="Vista de tu torrada mitad y mitad">
+          <div class="ha"></div><div class="hb"></div><span class="cut" aria-hidden="true"></span>
         </div>
-        <div class="half-text">
-          <p class="hand">¿No te decides?</p>
-          <h3 id="half-h">Mitad y mitad</h3>
-          <p>Puedes pedir dos sabores en la misma torrada: una mitad de una variedad y la otra mitad de otra.</p>
-          <p class="fine2">Foto de ejemplo: mitad jamón ibérico, mitad atún con espárragos. Pregunta el precio al pedir.</p>
+        <div class="b-text">
+          <div>
+            <p class="hand">¿No te decides?</p>
+            <h3 id="half-h">Arma tu mitad y mitad</h3>
+          </div>
+          <fieldset>
+            <legend>Mitad izquierda</legend>
+            <div class="chips" id="chipsA"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Mitad derecha</legend>
+            <div class="chips" id="chipsB"></div>
+          </fieldset>
+          <p class="b-res" id="bres" aria-live="polite"></p>
+          <button class="btn" type="button" id="bgo">Añadir a mi reserva</button>
         </div>
       </div>
 
       <ol class="boards">
         <li class="board">
-           <img src="l1.jpg" alt="Torrada de jamón ibérico" width="1500" height="595" loading="lazy">
+          <img src="img/l1.jpg" alt="Torrada de jamón ibérico" width="1500" height="595" loading="lazy">
           <div><span class="no">1ª variedad</span><h3>Jamón ibérico</h3><p>Tomate, aceite de oliva y jamón ibérico.</p></div>
         </li>
         <li class="board">
-           <img src="l2.jpg" alt="Torrada de butifarra fresca con pimiento frito" width="1500" height="598" loading="lazy">
+          <img src="img/l2.jpg" alt="Torrada de butifarra fresca con pimiento frito" width="1500" height="598" loading="lazy">
           <div><span class="no">2ª variedad</span><h3>Butifarra fresca</h3><p>Tomate, pimiento frito, aceite de oliva y butifarra fresca.</p></div>
         </li>
         <li class="board">
-           <img src="l3.jpg" alt="Torrada de salmón ahumado, queso fresco y crema de aguacate" width="1500" height="720" loading="lazy">
+          <img src="img/l3.jpg" alt="Torrada de salmón ahumado, queso fresco y crema de aguacate" width="1500" height="720" loading="lazy">
           <div><span class="no">3ª variedad</span><h3>Salmón ahumado</h3><p>Crema de aguacate, queso fresco y salmón ahumado.</p></div>
         </li>
         <li class="board">
-           <img src="l4.jpg" alt="Torrada de anchoas con cebolla frita y pimiento" width="1500" height="609" loading="lazy">
+          <img src="img/l4.jpg" alt="Torrada de anchoas con cebolla frita y pimiento" width="1500" height="609" loading="lazy">
           <div><span class="no">4ª variedad</span><h3>Anchoas</h3><p>Tomate, pimiento frito, cebolla caramelizada, cebolla frita y anchoas.</p></div>
         </li>
         <li class="board">
-           <img src="l5.jpg" alt="Torrada de atún, tomate, espárragos blancos y aceitunas negras" width="1500" height="569" loading="lazy">
+          <img src="img/l5.jpg" alt="Torrada de atún, tomate, espárragos blancos y aceitunas negras" width="1500" height="569" loading="lazy">
           <div><span class="no">5ª variedad</span><h3>Atún y espárragos</h3><p>Tomate, aceite de oliva, atún, espárragos blancos y aceitunas negras.</p></div>
         </li>
       </ol>
@@ -462,9 +674,9 @@ footer .brand b { color: var(--ink); font-size: 22px; }
       <p class="eyebrow">Para sentarte a gusto</p>
       <h2 id="sitio-h" style="margin-top:14px">El sitio</h2>
       <div class="gal">
-        <figure class="g-big"> <img src="terraza.jpg" alt="Terraza cubierta con ventanales, mesas y sillas de mimbre" width="1100" height="900" loading="lazy"><figcaption>Terraza cubierta</figcaption></figure>
-        <figure> <img src="salon.jpg" alt="Salón interior con mesas puestas y chimenea" width="1100" height="900" loading="lazy"><figcaption>Salón interior</figcaption></figure>
-        <figure> <img src="plaza.jpg" alt="Espacio exterior bajo los árboles con mesas redondas montadas para un evento" width="1100" height="1000" loading="lazy"><figcaption>Espacio exterior para eventos</figcaption></figure>
+        <button type="button" class="g-big" data-lb="img/terraza.jpg" data-cap="Terraza cubierta"><img src="img/terraza.jpg" alt="Terraza cubierta con ventanales, mesas y sillas de mimbre" width="1100" height="900" loading="lazy"><span>Terraza cubierta</span></button>
+        <button type="button" data-lb="img/salon.jpg" data-cap="Salón interior"><img src="img/salon.jpg" alt="Salón interior con mesas puestas y chimenea" width="1100" height="900" loading="lazy"><span>Salón interior</span></button>
+        <button type="button" data-lb="img/plaza.jpg" data-cap="Espacio exterior para eventos"><img src="img/plaza.jpg" alt="Espacio exterior bajo los árboles con mesas redondas montadas para un evento" width="1100" height="1000" loading="lazy"><span>Espacio exterior para eventos</span></button>
       </div>
     </div>
   </section>
@@ -488,6 +700,7 @@ footer .brand b { color: var(--ink); font-size: 22px; }
           <span class="tag">Reservas desde el 1 de diciembre</span>
           <h3>Cenas de empresa en Navidad</h3>
           <p>Espacio al aire libre junto a la piscina, decoración navideña, menú especial para grupos y servicio personalizado.</p>
+          <a class="more" href="#navidad">Ver los menús</a>
         </article>
       </div>
       <div class="call">
@@ -508,6 +721,11 @@ footer .brand b { color: var(--ink); font-size: 22px; }
             <div><dt>Comidas</dt><dd>13:00 a 16:00</dd></div>
             <div><dt>Cenas</dt><dd>20:00 a 23:00</dd></div>
           </dl>
+          <div class="aforo" id="aforo" aria-live="polite">
+            <h4>Plazas del comedor · <span id="aforoDia">hoy</span></h4>
+            <div class="slot" id="slot-comer"><div class="t"><span>Comida</span><em></em></div><div class="bar"><i></i></div></div>
+            <div class="slot" id="slot-cenar"><div class="t"><span>Cena</span><em></em></div><div class="bar"><i></i></div></div>
+          </div>
           <p style="font-size:15px">Paellas y arroz con bogavante: con 48 horas de antelación.</p>
         </div>
 
@@ -515,23 +733,51 @@ footer .brand b { color: var(--ink); font-size: 22px; }
           <div class="field full"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required><span class="err" id="e-nombre"></span></div>
           <div class="field"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date" required><span class="err" id="e-fecha"></span></div>
           <div class="field"><label for="hora">Hora</label><select id="hora" name="hora" required></select><span class="err" id="e-hora"></span></div>
-          <div class="field"><label for="personas">Personas</label><select id="personas" name="personas"></select></div>
+          <fieldset class="field">
+            <legend>Zona</legend>
+            <div class="seg">
+              <label class="chip"><input type="radio" name="zona" value="Comedor" checked><span>Comedor</span></label>
+              <label class="chip"><input type="radio" name="zona" value="Terraza"><span>Terraza</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="personas">Personas</label>
+            <div class="stepper">
+              <button type="button" id="menos" aria-label="Una persona menos">−</button>
+              <input id="personas" name="personas" type="number" inputmode="numeric" min="1" max="40" value="2">
+              <button type="button" id="mas" aria-label="Una persona más">+</button>
+            </div>
+            <span class="err" id="e-personas"></span>
+          </div>
           <div class="field"><label for="motivo">Ocasión</label>
             <select id="motivo" name="motivo">
               <option>Comida o cena normal</option><option>Menú del día</option><option>Torradas</option><option>Cumpleaños o celebración</option><option>Paella o arroz por encargo</option><option>Cena de empresa</option><option>Otra</option>
             </select></div>
+          <div class="field"><label for="menunavidad">Menú de Navidad</label>
+            <select id="menunavidad" name="menunavidad">
+              <option value="">Sin menú de Navidad</option>
+              <option value="1.1">Menú 1.1 · 40 €</option>
+              <option value="1.2">Menú 1.2 · 35 €</option>
+              <option value="1.3">Menú 1.3 · 40 €</option>
+              <option value="1.4">Menú 1.4 · 40 €</option>
+            </select></div>
+          <div class="pick" id="pick" hidden><span id="pickText"></span><button type="button" id="pickX">Quitar</button></div>
           <div class="field full"><label for="notas">Comentarios (opcional)</label><textarea id="notas" name="notas" placeholder="Alergias, trona, tipo de paella…"></textarea></div>
+
+          <div class="alert" id="aviso" role="alert" hidden></div>
+          <p class="hold" id="hold" hidden><strong>Ojo:</strong> en el comedor, al pulsar «Pedir reserva» tus plazas ya cuentan para el aforo, aunque después tengas que enviar el mensaje por WhatsApp. Envíalo para que el bar confirme tu reserva.</p>
           <button class="btn" type="submit" id="send">Pedir reserva</button>
-          <p class="note">Se abrirá WhatsApp con tu reserva. La reserva queda confirmada cuando el bar te responda.</p>
+          <p class="note">Se abrirá WhatsApp con tu reserva. La reserva queda confirmada cuando el bar te responda. El comedor tiene 30 plazas por turno; la terraza se confirma por WhatsApp.</p>
 
           <div class="ticket" id="ticket" hidden aria-live="polite">
-            <span class="badge ok" id="badge">Mensaje preparado</span>
+            <span class="badge" id="badge">Mensaje preparado</span>
             <pre id="summary"></pre>
             <div class="row">
               <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
               <button class="btn alt" type="button" id="copy">Copiar mensaje</button>
             </div>
-            <p class="note">Si WhatsApp no se ha abierto solo, pulsa «Abrir WhatsApp». También puedes copiar el mensaje y pegarlo en el chat.</p>
+            <p class="note" id="ticketNote">Si WhatsApp no se ha abierto solo, pulsa «Abrir WhatsApp». También puedes copiar el mensaje y pegarlo en el chat.</p>
+            <button class="btn alt" type="button" id="otra" hidden>Hacer otra reserva</button>
           </div>
         </form>
       </div>
@@ -561,23 +807,40 @@ footer .brand b { color: var(--ink); font-size: 22px; }
 
 <div class="wrap">
   <footer>
-    <a class="brand" href="#inicio"><span class="logo" style="width:44px;height:44px"> <img src="logo.png" alt="" width="238" height="238"></span><b>Bar La Piscina</b></a>
-    <p>Carta y precios tomados del Instagram del bar en octubre de 2026. Pueden cambiar: confirma por teléfono.</p>
+    <a class="brand" href="#inicio"><span class="logo" style="width:44px;height:44px"><img src="img/logo.png" alt="" width="238" height="238"></span><b>Bar La Piscina</b></a>
+    <p>Carta y precios tomados del Instagram del bar. Pueden cambiar: confirma por teléfono.</p>
   </footer>
 </div>
 
+<a class="fab" id="fab" href="#reservar">Reservar</a>
+
+<dialog id="lb" aria-label="Imagen ampliada">
+  <button class="x" type="button" id="lbx" aria-label="Cerrar">×</button>
+  <img id="lbimg" alt="">
+  <p id="lbcap"></p>
+</dialog>
+
 <script>
 (function () {
-  // Número de WhatsApp del bar, con prefijo de país y sin signos: 34 + número.
-  var WHATSAPP = "34659892741";
+  "use strict";
+  // ---------- Ajustes ----------
+  var WHATSAPP = "34659892741";      // prefijo de país + número, sin signos
+  var AFORO_URL = "https://script.google.com/macros/s/AKfycbxYx7BwJGMn74G9_BQkSTjJbEQe6KWUaqGzSZ5aDFBdLmOG4ri46eTqlEj2UzFX2JNr/exec";                // dirección del script de Google (termina en /exec). Vacío = aforo manual con aforo.json
+  var AFORO_ARCHIVO = "aforo.json";  // plazas ocupadas (solo si AFORO_URL está vacío)
+  var CAPACIDAD = 30;                // plazas del comedor por turno (comida o cena)
   var TZ = "Europe/Madrid";
   var DAYS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
-  // Turnos permitidos, en minutos desde medianoche, cada 30 min.
   var TURNOS = [
     { id: "comer", etiqueta: "Comidas", desde: 13 * 60, hasta: 16 * 60 },
     { id: "cenar", etiqueta: "Cenas", desde: 20 * 60, hasta: 23 * 60 }
   ];
+  var MENUS = { "1.1": "Menú de Navidad 1.1 (40 €)", "1.2": "Menú de Navidad 1.2 (35 €)", "1.3": "Menú de Navidad 1.3 (40 €)", "1.4": "Menú de Navidad 1.4 (40 €)" };
+  var SABORES = [
+    { n: 1, nombre: "Jamón ibérico" }, { n: 2, nombre: "Butifarra fresca" }, { n: 3, nombre: "Salmón ahumado" },
+    { n: 4, nombre: "Anchoas" }, { n: 5, nombre: "Atún y espárragos" }
+  ];
 
+  function $(id) { return document.getElementById(id); }
   function ahora() {
     var p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
     var g = {}; p.forEach(function (x) { g[x.type] = x.value; });
@@ -589,17 +852,159 @@ footer .brand b { color: var(--ink); font-size: 22px; }
     return null;
   }
   function fechaLarga(iso) { var d = new Date(iso + "T12:00:00"); return DAYS[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear(); }
-  function setErr(id, m) { document.getElementById(id).textContent = m || ""; }
+  function minDe(h) { return h ? (+h.slice(0, 2)) * 60 + (+h.slice(3, 5)) : NaN; }
+  function setErr(id, m) { $(id).textContent = m || ""; }
+  function irA(id) { var el = $(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
-  var fecha = document.getElementById("fecha");
-  var hora = document.getElementById("hora");
-  var pers = document.getElementById("personas");
+  // ---------- Pestañas de Navidad ----------
+  var xtabs = $("xtabs"), xbtn = Array.prototype.slice.call(xtabs.querySelectorAll("[role=tab]"));
+  function selMenu(btn, foco) {
+    xbtn.forEach(function (b) {
+      var on = b === btn;
+      b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1;
+      $(b.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (foco) btn.focus();
+  }
+  xbtn.forEach(function (b, i) {
+    b.addEventListener("click", function () { selMenu(b, false); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key, j = -1;
+      if (k === "ArrowRight") j = (i + 1) % xbtn.length; else if (k === "ArrowLeft") j = (i + xbtn.length - 1) % xbtn.length;
+      if (j >= 0) { e.preventDefault(); selMenu(xbtn[j], true); }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-reserva-menu]"), function (b) {
+    b.addEventListener("click", function () {
+      $("menunavidad").value = b.getAttribute("data-reserva-menu");
+      $("motivo").value = "Cena de empresa";
+      actualizar(); irA("reservar");
+    });
+  });
 
-  // Personas
-  for (var i = 1; i <= 12; i++) { var po = document.createElement("option"); po.value = i; po.textContent = i === 1 ? "1 persona" : i + " personas"; if (i === 2) po.selected = true; pers.appendChild(po); }
-  var mas = document.createElement("option"); mas.value = "más de 12"; mas.textContent = "Más de 12"; pers.appendChild(mas);
+  // ---------- Carta: filtro y buscador ----------
+  var cats = Array.prototype.slice.call(document.querySelectorAll("#cartagrid .cat"));
+  var filtro = "todo";
+  function norm(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function pintarCarta() {
+    var q = norm($("buscar").value.trim()), visibles = 0;
+    cats.forEach(function (c) {
+      var okCat = filtro === "todo" || c.getAttribute("data-cat") === filtro, n = 0;
+      Array.prototype.forEach.call(c.querySelectorAll(".rows li"), function (li) {
+        var ok = !q || norm(li.textContent).indexOf(q) >= 0; li.hidden = !ok; if (ok) n++;
+      });
+      var ex = c.querySelector(".extra"); if (ex) ex.hidden = !!q;
+      c.hidden = !okCat || n === 0; if (!c.hidden) visibles++;
+    });
+    $("cartagrid").classList.toggle("one", filtro !== "todo");
+    $("cartagrid").hidden = visibles === 0; $("vacio").hidden = visibles !== 0;
+    Array.prototype.forEach.call(document.querySelectorAll("#cartagrid .cols"), function (col) {
+      col.hidden = !col.querySelector(".cat:not([hidden])");
+    });
+  }
+  Array.prototype.forEach.call($("ctabs").querySelectorAll("button"), function (b) {
+    b.addEventListener("click", function () {
+      filtro = b.getAttribute("data-f");
+      Array.prototype.forEach.call($("ctabs").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      pintarCarta();
+    });
+  });
+  $("buscar").addEventListener("input", pintarCarta);
 
-  // Horas: solo dentro de los dos turnos
+  // ---------- Creador de torradas ----------
+  var mitadA = 1, mitadB = 5, torradaTexto = "";
+  function nombreSabor(n) { return SABORES[n - 1].nombre; }
+  function chips(cont, grupo, valor) {
+    SABORES.forEach(function (s) {
+      var l = document.createElement("label"); l.className = "chip";
+      var i = document.createElement("input"); i.type = "radio"; i.name = grupo; i.value = s.n; if (s.n === valor) i.checked = true;
+      var sp = document.createElement("span"); sp.textContent = s.nombre;
+      l.appendChild(i); l.appendChild(sp); cont.appendChild(l);
+      i.addEventListener("change", function () { if (grupo === "mA") mitadA = s.n; else mitadB = s.n; pintarTorrada(); });
+    });
+  }
+  function pintarTorrada() {
+    var a = document.querySelector("#bart .ha"), b = document.querySelector("#bart .hb");
+    a.style.backgroundImage = 'url("img/l' + mitadA + '.jpg")'; b.style.backgroundImage = 'url("img/l' + mitadB + '.jpg")';
+    var igual = mitadA === mitadB;
+    torradaTexto = igual ? "entera de " + nombreSabor(mitadA).toLowerCase() : "mitad " + nombreSabor(mitadA).toLowerCase() + " y mitad " + nombreSabor(mitadB).toLowerCase();
+    $("bres").innerHTML = "";
+    var t = document.createElement("span"); t.textContent = "Torrada " + torradaTexto;
+    var sm = document.createElement("small"); sm.textContent = igual ? "20 € la torrada de 60 cm." : "Pregunta el precio del mitad y mitad al pedir.";
+    $("bres").appendChild(t); $("bres").appendChild(sm);
+    $("bart").setAttribute("aria-label", "Vista de tu torrada: " + torradaTexto);
+  }
+  chips($("chipsA"), "mA", mitadA); chips($("chipsB"), "mB", mitadB); pintarTorrada();
+  var torradaElegida = "";
+  function pintarPick() {
+    $("pick").hidden = !torradaElegida;
+    $("pickText").textContent = torradaElegida ? "Torrada elegida: " + torradaElegida : "";
+  }
+  $("bgo").addEventListener("click", function () { torradaElegida = torradaTexto; pintarPick(); $("motivo").value = "Torradas"; irA("reservar"); });
+  $("pickX").addEventListener("click", function () { torradaElegida = ""; pintarPick(); });
+
+  // ---------- Galería ampliada ----------
+  var lb = $("lb");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lb]"), function (b) {
+    b.addEventListener("click", function () {
+      $("lbimg").src = b.getAttribute("data-lb"); $("lbimg").alt = b.getAttribute("data-cap"); $("lbcap").textContent = b.getAttribute("data-cap");
+      if (lb.showModal) lb.showModal();
+    });
+  });
+  $("lbx").addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+
+  // ---------- Botón flotante ----------
+  var fab = $("fab");
+  if ("IntersectionObserver" in window) {
+    var visibles = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
+      fab.classList.toggle("off", !!(visibles.reservar || visibles.inicio));
+    }, { threshold: 0.12 });
+    io.observe($("reservar")); io.observe($("inicio"));
+  }
+
+  // ---------- Reserva: formulario, aforo y WhatsApp ----------
+  var fecha = $("fecha"), hora = $("hora"), pers = $("personas");
+  var aforo = { capacidad: CAPACIDAD, ocupado: {}, cargado: false };
+
+  // Rechaza si la petición tarda más de ms milisegundos.
+  function conTiempo(p, ms) {
+    return new Promise(function (ok, ko) {
+      var t = setTimeout(function () { ko(new Error("tiempo")); }, ms);
+      p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); ko(e); });
+    });
+  }
+  // Guarda la solicitud en el script de Google (que comprueba el aforo con candado).
+  function registrar(d) {
+    return conTiempo(fetch(AFORO_URL, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ fecha: d.fecha, turno: d.turno.id, hora: d.hora, zona: d.zona, personas: d.personas,
+        nombre: d.nombre, motivo: d.motivo, menu: d.menu ? MENUS[d.menu] : "", torrada: d.torrada || "", notas: d.notas })
+    }), 12000).then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); });
+  }
+  var registrada = false, enviando = false;
+
+  function cargarAforo() {
+    var url = AFORO_URL || (AFORO_ARCHIVO + "?v=" + Date.now());
+    return conTiempo(fetch(url, { cache: "no-store" }), 8000).then(function (r) {
+      if (!r.ok) throw new Error("no");
+      return r.json();
+    }).then(function (j) {
+      aforo.capacidad = +j.capacidad > 0 ? +j.capacidad : CAPACIDAD;
+      aforo.ocupado = (j && typeof j.ocupado === "object" && j.ocupado) || {};
+      aforo.cargado = true;
+    }).catch(function () { /* sin archivo: se deja reservar y el bar confirma */ }).then(actualizar);
+  }
+  function ocupadas(iso, turno) {
+    var d = aforo.ocupado[iso]; var n = d ? +d[turno] : 0; return n > 0 ? Math.floor(n) : 0;
+  }
+  function restantes(iso, turno) { return Math.max(0, aforo.capacidad - ocupadas(iso, turno)); }
+
+  function zona() { var r = document.querySelector('input[name="zona"]:checked'); return r ? r.value : "Comedor"; }
+  function personas() { var v = parseInt(pers.value, 10); return isNaN(v) ? 0 : v; }
+
   function pintarHoras() {
     var n = ahora(), previa = hora.value, hayLibre = false;
     hora.textContent = "";
@@ -616,61 +1021,162 @@ footer .brand b { color: var(--ink); font-size: 22px; }
     if (previa) { var op = hora.querySelector('option[value="' + previa + '"]'); if (op && !op.disabled) hora.value = previa; }
     setErr("e-hora", hayLibre ? "" : "Hoy ya no quedan horas. Elige otro día.");
   }
+
+  function pintarSlot(id, turno, iso, sel) {
+    var el = $("slot-" + turno), em = el.querySelector("em"), bar = el.querySelector(".bar i");
+    var oc = ocupadas(iso, turno), cap = aforo.capacidad, rest = Math.max(0, cap - oc);
+    el.classList.remove("low", "full"); el.classList.toggle("sel", sel);
+    if (rest === 0) { el.classList.add("full"); em.textContent = "Aforo completo"; }
+    else { if (rest <= 8) el.classList.add("low"); em.textContent = "Quedan " + rest + " de " + cap; }
+    bar.style.width = Math.min(100, Math.round(oc / cap * 100)) + "%";
+    el.setAttribute("aria-label", (turno === "comer" ? "Comida" : "Cena") + ": " + em.textContent);
+  }
+
+  function aviso(tipo, titulo, texto) {
+    var a = $("aviso");
+    if (!tipo) { a.hidden = true; a.textContent = ""; return; }
+    a.className = "alert" + (tipo === "warn" ? " warn" : "");
+    a.textContent = ""; var s = document.createElement("strong"); s.textContent = titulo;
+    var t = document.createElement("span"); t.textContent = texto; a.appendChild(s); a.appendChild(t); a.hidden = false;
+  }
+
+  // Devuelve { bloquea: bool } y pinta avisos y botón según aforo.
+  function actualizar() {
+    var iso = fecha.value, m = minDe(hora.value), turno = isNaN(m) ? null : turnoDe(m);
+    var comedor = zona() === "Comedor", fechaOk = /^\d{4}-\d{2}-\d{2}$/.test(iso);
+    $("aforo").hidden = !comedor;
+    if (fechaOk) {
+      $("aforoDia").textContent = fechaLarga(iso);
+      pintarSlot("comer", "comer", iso, !!turno && turno.id === "comer");
+      pintarSlot("cenar", "cenar", iso, !!turno && turno.id === "cenar");
+    }
+    var send = $("send"), bloquea = false;
+    send.disabled = false; send.textContent = "Pedir reserva"; aviso(null);
+    $("hold").hidden = !(AFORO_URL && comedor);
+    if (enviando) { send.disabled = true; send.textContent = "Reservando…"; return { bloquea: true }; }
+    if (registrada) { send.disabled = true; send.textContent = "Reserva registrada"; return { bloquea: true }; }
+    if (comedor && fechaOk && turno) {
+      var rest = restantes(iso, turno.id), n = personas();
+      var nombreTurno = turno.id === "comer" ? "la comida" : "la cena";
+      if (rest === 0) {
+        bloquea = true; send.disabled = true; send.textContent = "Aforo completo";
+        aviso("full", "Aforo completo", "El comedor ya tiene sus " + aforo.capacidad + " plazas ocupadas para " + nombreTurno + " del " + fechaLarga(iso) + ". Elige otro turno u otro día, o consulta la terraza.");
+      } else if (n > rest) {
+        bloquea = true;
+        aviso("warn", "No caben " + n + " personas", "Para " + nombreTurno + " del " + fechaLarga(iso) + " solo quedan " + rest + (rest === 1 ? " plaza" : " plazas") + " en el comedor. Reduce el número de personas o elige otro turno.");
+      }
+    }
+    return { bloquea: bloquea };
+  }
+
+  // Valores iniciales
   var hoy = ahora().iso;
   fecha.min = hoy; fecha.value = hoy;
   pintarHoras();
-  fecha.addEventListener("change", function () { setErr("e-fecha"); pintarHoras(); });
+  for (var i = 1; i <= 1; i++) { /* sin plazas dependientes del día en el selector */ }
+  fecha.addEventListener("change", function () { setErr("e-fecha"); pintarHoras(); actualizar(); cargarAforo(); });
+  hora.addEventListener("change", function () { setErr("e-hora"); actualizar(); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="zona"]'), function (r) { r.addEventListener("change", actualizar); });
+  function fijarPers(v) { v = Math.max(1, Math.min(40, v)); pers.value = v; setErr("e-personas"); actualizar(); }
+  $("menos").addEventListener("click", function () { fijarPers(personas() - 1); });
+  $("mas").addEventListener("click", function () { fijarPers((personas() || 0) + 1); });
+  pers.addEventListener("input", function () { setErr("e-personas"); actualizar(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) cargarAforo(); });
+  actualizar(); cargarAforo();
 
   function mensaje(d) {
-    var turno = turnoDe(d.min);
-    var ver = turno.id === "comer" ? "comer" : "cenar";
+    var ver = d.turno.id === "comer" ? "comer" : "cenar";
     var l = [
-      "Hola, quiero hacer una reserva para " + ver + " en el Bar La Piscina de Zorita.",
-      "",
+      "Hola, quiero hacer una reserva para " + ver + " en el Bar La Piscina de Zorita.", "",
       "Nombre: " + d.nombre,
       "Día: " + fechaLarga(d.fecha),
       "Hora: " + d.hora + " (" + (ver === "comer" ? "comida" : "cena") + ")",
+      "Zona: " + d.zona,
       "Personas: " + d.personas,
       "Ocasión: " + d.motivo
     ];
+    if (d.menu) l.push("Menú: " + MENUS[d.menu]);
+    if (d.torrada) l.push("Torrada: " + d.torrada);
     if (d.notas) l.push("Comentarios: " + d.notas);
     l.push("", "Gracias.");
     return l.join("\n");
   }
 
-  document.getElementById("form").addEventListener("submit", function (ev) {
+  $("form").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var n = ahora(), ok = true;
-    var nombre = document.getElementById("nombre").value.trim();
-    var f = fecha.value, h = hora.value;
-    setErr("e-nombre"); setErr("e-fecha"); setErr("e-hora");
+    var nombre = $("nombre").value.trim(), f = fecha.value, h = hora.value, np = personas();
+    setErr("e-nombre"); setErr("e-fecha"); setErr("e-hora"); setErr("e-personas");
     if (nombre.length < 2) { setErr("e-nombre", "Escribe tu nombre."); ok = false; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || f < n.iso) { setErr("e-fecha", "Elige hoy o un día futuro."); ok = false; }
-    var min = NaN;
+    var min = minDe(h), turno = null;
     if (!h) { setErr("e-hora", "Elige una hora de comida o de cena."); ok = false; }
     else {
-      min = (+h.slice(0, 2)) * 60 + (+h.slice(3, 5));
-      if (!turnoDe(min)) { setErr("e-hora", "Solo hay reservas de 13:00 a 16:00 y de 20:00 a 23:00."); ok = false; }
+      turno = turnoDe(min);
+      if (!turno) { setErr("e-hora", "Solo hay reservas de 13:00 a 16:00 y de 20:00 a 23:00."); ok = false; }
       else if (f === n.iso && min <= n.min) { setErr("e-hora", "Esa hora ya ha pasado. Elige otra."); ok = false; }
     }
+    if (np < 1 || np > 40) { setErr("e-personas", "Indica entre 1 y 40 personas. Para más, llama al bar."); ok = false; }
     if (!ok) return;
 
-    var texto = mensaje({ nombre: nombre, fecha: f, hora: h, min: min, personas: pers.value, motivo: document.getElementById("motivo").value, notas: document.getElementById("notas").value.trim() });
+    // Control de aforo del comedor (se vuelve a comprobar al enviar)
+    var est = actualizar();
+    if (est.bloquea) { $("aviso").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+
+    var datos = { nombre: nombre, fecha: f, hora: h, turno: turno, zona: zona(), personas: np, motivo: $("motivo").value, menu: $("menunavidad").value, torrada: torradaElegida, notas: $("notas").value.trim() };
+    var texto = mensaje(datos);
     var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
-    document.getElementById("summary").textContent = texto;
-    var wa = document.getElementById("wa"); wa.href = url;
-    document.getElementById("ticket").hidden = false;
-    wa.click();
-    document.getElementById("ticket").scrollIntoView({ block: "nearest", behavior: "smooth" });
+
+    function abrir(estado, nota) {
+      $("summary").textContent = texto;
+      var wa = $("wa"); wa.href = url;
+      $("badge").textContent = estado;
+      $("ticketNote").textContent = nota;
+      $("ticket").hidden = false;
+      $("otra").hidden = !registrada;
+      wa.click();
+      $("ticket").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    var NOTA = "Si WhatsApp no se ha abierto solo, pulsa «Abrir WhatsApp». También puedes copiar el mensaje y pegarlo en el chat.";
+
+    if (!AFORO_URL) { abrir("Mensaje preparado", NOTA); return; }
+
+    enviando = true; actualizar();
+    registrar(datos).then(function (r) {
+      enviando = false;
+      if (r && r.ok) {
+        registrada = true; actualizar(); cargarAforo();
+        abrir("Plazas reservadas · falta enviar el mensaje", "Tus plazas ya cuentan para el aforo, pero la reserva no queda confirmada hasta que envíes el mensaje de WhatsApp y el bar te responda. " + NOTA);
+      } else if (r && (r.motivo === "completo" || r.motivo === "insuficiente")) {
+        var d = aforo.ocupado[f] || (aforo.ocupado[f] = {});
+        d[turno.id] = Math.max(0, aforo.capacidad - (+r.quedan || 0));
+        actualizar(); cargarAforo();
+        $("ticket").hidden = true;
+        // actualizar() ya muestra el aviso de aforo completo / no caben
+        $("aviso").scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } else {
+        actualizar();
+        aviso("warn", "No hemos podido registrar la reserva", "Revisa los datos e inténtalo de nuevo.");
+      }
+    }).catch(function () {
+      // El servicio no responde: se deja reservar igualmente y el bar confirma por WhatsApp.
+      enviando = false; actualizar();
+      abrir("Mensaje preparado", "No hemos podido comprobar el aforo en este momento, así que el bar lo confirmará por WhatsApp. " + NOTA);
+    });
   });
 
-  document.getElementById("copy").addEventListener("click", function () {
-    var s = document.getElementById("summary"), b = this, t0 = b.textContent;
+  $("otra").addEventListener("click", function () {
+    registrada = false; $("ticket").hidden = true; actualizar();
+    $("form").scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+
+  $("copy").addEventListener("click", function () {
+    var s = $("summary"), b = this, t0 = b.textContent;
     function done(m) { b.textContent = m; setTimeout(function () { b.textContent = t0; }, 1800); }
     function fallback() { var r = document.createRange(); r.selectNodeContents(s); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); done("Texto seleccionado"); }
     try { navigator.clipboard.writeText(s.textContent).then(function () { done("Copiado"); }, fallback); } catch (e) { fallback(); }
   });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
